@@ -8,186 +8,176 @@
   <title>تراز | مدیریت مالی</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header class="header">
-    <div>
-      <h1>تراز</h1>
-      <p>مدیریت مالی کسب‌وکار</p>
-    </div>
-    <div class="profile">ت</div>
+  <header>
+    <h1>تراز</h1>
+    <span>مدیریت مالی کسب‌وکار</span>
   </header>
 
   <main>
-    <section class="summary">
-      <h2>خلاصه وضعیت مالی</h2>
 
-      <div class="cards">
-        <article class="card balance">
-          <span>موجودی صندوق و بانک</span>
-          <strong id="balance">۰ تومان</strong>
-        </article>
+    <section class="dashboard">
+      <div class="card">
+        <h3>موجودی صندوق و بانک</h3>
+        <p id="balance">۰ تومان</p>
+      </div>
 
-        <article class="card">
-          <span>درآمد این ماه</span>
-          <strong id="income">۰ تومان</strong>
-        </article>
+      <div class="card">
+        <h3>درآمد این ماه</h3>
+        <p id="income">۰ تومان</p>
+      </div>
 
-        <article class="card">
-          <span>هزینه این ماه</span>
-          <strong id="expenses">۰ تومان</strong>
-        </article>
+      <div class="card">
+        <h3>هزینه این ماه</h3>
+        <p id="expenses">۰ تومان</p>
+      </div>
 
-        <article class="card">
-          <span>سود و زیان</span>
-          <strong id="profit">۰ تومان</strong>
-        </article>
+      <div class="card">
+        <h3>سود و زیان این ماه</h3>
+        <p id="profit">۰ تومان</p>
       </div>
     </section>
 
-    <!-- عملیات مالی -->
-    <section class="operations">
-      <h2>عملیات مالی</h2>
-
-      <div class="operation-grid">
-        <button onclick="openIncomeForm()">
-          <span>＋</span>
-          ثبت درآمد
-        </button>
-
-        <button onclick="openExpenseForm()">
-          <span>－</span>
-          ثبت هزینه
-        </button>
-
-        <button onclick="openReceiptForm()">
-          <span>↓</span>
-          ثبت دریافت
-        </button>
-
-        <button onclick="showMessage('ثبت پرداخت')">
-          <span>↑</span>
-          ثبت پرداخت
-        </button>
-      </div>
+    <section class="actions">
+      <button onclick="openIncomeForm()">ثبت درآمد</button>
+      <button onclick="openExpenseForm()">ثبت هزینه</button>
+      <button onclick="openReceiptForm()">ثبت دریافت</button>
+      <button onclick="openPaymentForm()">ثبت پرداخت</button>
     </section>
 
-    <!-- فرم ثبت درآمد -->
-    <section id="incomeFormSection" class="transactions" hidden>
+    <!-- فرم درآمد -->
+    <section id="incomeFormSection" hidden>
       <h2>ثبت درآمد جدید</h2>
 
       <form id="incomeForm" class="income-form">
 
         <label for="incomeTitle">عنوان درآمد</label>
-        <input id="incomeTitle" type="text"
-          placeholder="مثلاً فروش کالا یا ارائه خدمات" required>
+        <input id="incomeTitle" type="text" required>
 
         <label for="incomeAmount">مبلغ (تومان)</label>
-        <input id="incomeAmount" type="number"
-          min="1" placeholder="مبلغ را وارد کنید" required>
+        <input id="incomeAmount" type="number" min="1" step="1" required>
 
         <label for="incomeDate">تاریخ</label>
         <input id="incomeDate" type="date" required>
 
         <label for="incomeType">نوع درآمد</label>
-        <select id="incomeType">
+        <select id="incomeType" required>
           <option value="فروش کالا">فروش کالا</option>
           <option value="ارائه خدمات">ارائه خدمات</option>
           <option value="سایر درآمدها">سایر درآمدها</option>
         </select>
 
-        <label for="incomePayment">وضعیت دریافت وجه</label>
-        <select id="incomePayment">
+        <label for="incomePayment">وضعیت دریافت</label>
+        <select id="incomePayment" required>
           <option value="cash">دریافت نقدی</option>
-          <option value="credit">نسیه (دریافت نشده)</option>
+          <option value="credit">نسیه / دریافتنی</option>
         </select>
 
-        <label for="incomeDescription">توضیحات (اختیاری)</label>
-        <textarea id="incomeDescription"
-          placeholder="توضیحات بیشتر"></textarea>
+        <label for="incomeDescription">توضیحات</label>
+        <textarea id="incomeDescription"></textarea>
 
         <button type="submit" class="save-button">ثبت درآمد</button>
+        <button type="button" class="cancel-button" onclick="closeIncomeForm()">انصراف</button>
 
-        <button type="button" class="cancel-button"
-          onclick="closeIncomeForm()">انصراف</button>
       </form>
     </section>
 
-    <!-- فرم ثبت هزینه -->
-    <section id="expenseFormSection" class="transactions" hidden>
+    <!-- فرم هزینه -->
+    <section id="expenseFormSection" hidden>
       <h2>ثبت هزینه جدید</h2>
 
       <form id="expenseForm" class="income-form">
 
         <label for="expenseTitle">عنوان هزینه</label>
-        <input id="expenseTitle" type="text"
-          placeholder="مثلاً اجاره یا خرید مواد اولیه" required>
+        <input id="expenseTitle" type="text" required>
 
         <label for="expenseAmount">مبلغ (تومان)</label>
-        <input id="expenseAmount" type="number"
-          min="1" placeholder="مبلغ را وارد کنید" required>
+        <input id="expenseAmount" type="number" min="1" step="1" required>
 
         <label for="expenseDate">تاریخ</label>
         <input id="expenseDate" type="date" required>
 
         <label for="expenseType">نوع هزینه</label>
-        <select id="expenseType">
+        <select id="expenseType" required>
+          <option value="خرید کالا">خرید کالا</option>
+          <option value="حقوق و دستمزد">حقوق و دستمزد</option>
           <option value="اجاره">اجاره</option>
-          <option value="حقوق">حقوق و دستمزد</option>
-          <option value="خرید مواد اولیه">خرید مواد اولیه</option>
-          <option value="قبوض">قبوض</option>
-          <option value="حمل‌ونقل">حمل‌ونقل</option>
           <option value="سایر هزینه‌ها">سایر هزینه‌ها</option>
         </select>
 
         <label for="expensePayment">وضعیت پرداخت</label>
-        <select id="expensePayment">
+        <select id="expensePayment" required>
           <option value="cash">پرداخت نقدی</option>
-          <option value="credit">نسیه (پرداخت نشده)</option>
+          <option value="credit">نسیه / پرداختنی</option>
         </select>
 
-        <label for="expenseDescription">توضیحات (اختیاری)</label>
-        <textarea id="expenseDescription"
-          placeholder="توضیحات بیشتر"></textarea>
+        <label for="expenseDescription">توضیحات</label>
+        <textarea id="expenseDescription"></textarea>
 
         <button type="submit" class="save-button">ثبت هزینه</button>
+        <button type="button" class="cancel-button" onclick="closeExpenseForm()">انصراف</button>
 
-        <button type="button" class="cancel-button"
-          onclick="closeExpenseForm()">انصراف</button>
       </form>
     </section>
 
-    <!-- فرم ثبت دریافت -->
-    <section id="receiptFormSection" class="transactions" hidden>
+    <!-- فرم دریافت -->
+    <section id="receiptFormSection" hidden>
       <h2>ثبت دریافت وجه</h2>
 
       <form id="receiptForm" class="income-form">
 
-        <label for="receiptPayer">نام پرداخت‌کننده</label>
-        <input id="receiptPayer" type="text"
-          placeholder="نام مشتری یا بدهکار" required>
+        <label for="receiptPayer">دریافت از</label>
+        <input id="receiptPayer" type="text" required>
 
-        <label for="receiptAmount">مبلغ دریافتی (تومان)</label>
-        <input id="receiptAmount" type="number"
-          min="1" placeholder="مبلغ را وارد کنید" required>
+        <label for="receiptAmount">مبلغ (تومان)</label>
+        <input id="receiptAmount" type="number" min="1" step="1" required>
 
-        <label for="receiptDate">تاریخ دریافت</label>
+        <label for="receiptDate">تاریخ</label>
         <input id="receiptDate" type="date" required>
 
-        <label for="receiptMethod">محل دریافت وجه</label>
-        <select id="receiptMethod">
-          <option value="cash">صندوق نقدی</option>
-          <option value="bank">حساب بانکی</option>
+        <label for="receiptMethod">محل دریافت</label>
+        <select id="receiptMethod" required>
+          <option value="cash">صندوق</option>
+          <option value="bank">بانک</option>
         </select>
 
-        <label for="receiptDescription">توضیحات (اختیاری)</label>
-        <textarea id="receiptDescription"
-          placeholder="مثلاً تسویه بخشی از بدهی مشتری"></textarea>
+        <label for="receiptDescription">توضیحات</label>
+        <textarea id="receiptDescription"></textarea>
 
         <button type="submit" class="save-button">ثبت دریافت</button>
+        <button type="button" class="cancel-button" onclick="closeReceiptForm()">انصراف</button>
 
-        <button type="button" class="cancel-button"
-          onclick="closeReceiptForm()">انصراف</button>
+      </form>
+    </section>
+
+    <!-- فرم پرداخت -->
+    <section id="paymentFormSection" hidden>
+      <h2>ثبت پرداخت وجه</h2>
+
+      <form id="paymentForm" class="income-form">
+
+        <label for="paymentPayee">پرداخت به</label>
+        <input id="paymentPayee" type="text" placeholder="نام شخص یا شرکت" required>
+
+        <label for="paymentAmount">مبلغ (تومان)</label>
+        <input id="paymentAmount" type="number" min="1" step="1" required>
+
+        <label for="paymentDate">تاریخ</label>
+        <input id="paymentDate" type="date" required>
+
+        <label for="paymentMethod">محل پرداخت</label>
+        <select id="paymentMethod" required>
+          <option value="cash">صندوق</option>
+          <option value="bank">بانک</option>
+        </select>
+
+        <label for="paymentDescription">توضیحات</label>
+        <textarea id="paymentDescription"></textarea>
+
+        <button type="submit" class="save-button">ثبت پرداخت</button>
+        <button type="button" class="cancel-button" onclick="closePaymentForm()">انصراف</button>
 
       </form>
     </section>
@@ -195,7 +185,6 @@
     <!-- آخرین تراکنش‌ها -->
     <section class="transactions">
       <h2>آخرین تراکنش‌ها</h2>
-
       <div id="transactionList" class="empty">
         هنوز تراکنشی ثبت نشده است.
       </div>
@@ -203,13 +192,7 @@
 
   </main>
 
-  <nav class="bottom-nav">
-    <a class="active" href="#">خانه</a>
-    <a href="#">حساب‌ها</a>
-    <a href="#">تراکنش‌ها</a>
-    <a href="#">گزارش‌ها</a>
-  </nav>
-
   <script src="app.js"></script>
+
 </body>
 </html>
