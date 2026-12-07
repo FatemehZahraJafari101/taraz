@@ -298,19 +298,22 @@ function updateDashboard() {
   document.getElementById("expenses").textContent = money(expenses);
   document.getElementById("balance").textContent = money(balance);
 
+  // نمایش سود و زیان
   const profitElement = document.getElementById("profit");
   const profitLabel = document.getElementById("profitLabel");
+
+  const formatter = new Intl.NumberFormat("fa-IR");
 
   if (profit > 0) {
     profitLabel.textContent = "سود این ماه";
     profitElement.textContent =
-      new Intl.NumberFormat("fa-IR").format(profit) + "+ تومان";
+      formatter.format(profit) + "\u2066+\u2069 تومان";
     profitElement.className = "income-amount";
 
   } else if (profit < 0) {
     profitLabel.textContent = "زیان این ماه";
     profitElement.textContent =
-      new Intl.NumberFormat("fa-IR").format(Math.abs(profit)) + "− تومان";
+      formatter.format(Math.abs(profit)) + "\u2066−\u2069 تومان";
     profitElement.className = "expense-amount";
 
   } else {
@@ -375,8 +378,7 @@ function renderTransactions() {
         : "income-amount";
 
     amount.textContent =
-      new Intl.NumberFormat("fa-IR").format(item.amount) +
-      amountPrefix + " تومان";
+      amountPrefix + money(item.amount);
 
     row.append(info, amount);
     list.appendChild(row);
