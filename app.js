@@ -98,10 +98,6 @@ function hideAllForms() {
   document.getElementById("paymentFormSection").hidden = true;
 }
 
-function showMessage(action) {
-  alert("بخش «" + action + "» به‌زودی فعال می‌شود.");
-}
-
 // ثبت درآمد
 document.getElementById("incomeForm").addEventListener(
   "submit",
@@ -300,8 +296,28 @@ function updateDashboard() {
 
   document.getElementById("income").textContent = money(income);
   document.getElementById("expenses").textContent = money(expenses);
-  document.getElementById("profit").textContent = money(profit);
   document.getElementById("balance").textContent = money(balance);
+
+  const profitElement = document.getElementById("profit");
+  const profitLabel = document.getElementById("profitLabel");
+
+  if (profit > 0) {
+    profitLabel.textContent = "سود این ماه";
+    profitElement.textContent =
+      new Intl.NumberFormat("fa-IR").format(profit) + "+ تومان";
+    profitElement.className = "income-amount";
+
+  } else if (profit < 0) {
+    profitLabel.textContent = "زیان این ماه";
+    profitElement.textContent =
+      new Intl.NumberFormat("fa-IR").format(Math.abs(profit)) + "− تومان";
+    profitElement.className = "expense-amount";
+
+  } else {
+    profitLabel.textContent = "بدون سود و زیان";
+    profitElement.textContent = money(0);
+    profitElement.className = "";
+  }
 
   renderTransactions();
 }
@@ -352,12 +368,15 @@ function renderTransactions() {
     info.append(title, detail);
 
     const amount = document.createElement("strong");
+
     amount.className =
       item.kind === "expense" || item.kind === "payment"
         ? "expense-amount"
         : "income-amount";
 
-    amount.textContent = amountPrefix + money(item.amount);
+    amount.textContent =
+      new Intl.NumberFormat("fa-IR").format(item.amount) +
+      amountPrefix + " تومان";
 
     row.append(info, amount);
     list.appendChild(row);
