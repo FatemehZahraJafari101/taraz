@@ -12,7 +12,6 @@
 
 <body>
 
-  <!-- سربرگ -->
   <header class="header">
     <div>
       <h1>تراز</h1>
@@ -41,32 +40,21 @@
       </div>
 
       <div class="card">
-        <h3>سود و زیان این ماه</h3>
+        <h3 id="profitLabel">سود و زیان این ماه</h3>
         <p id="profit">۰ تومان</p>
       </div>
 
     </section>
 
     <!-- عملیات -->
-    <section class="operations actions">
+    <section class="operations">
 
       <div class="operation-grid">
 
-        <button onclick="openIncomeForm()">
-          ثبت درآمد
-        </button>
-
-        <button onclick="openExpenseForm()">
-          ثبت هزینه
-        </button>
-
-        <button onclick="openReceiptForm()">
-          ثبت دریافت
-        </button>
-
-        <button onclick="openPaymentForm()">
-          ثبت پرداخت
-        </button>
+        <button onclick="openIncomeForm()">ثبت درآمد</button>
+        <button onclick="openExpenseForm()">ثبت هزینه</button>
+        <button onclick="openReceiptForm()">ثبت دریافت</button>
+        <button onclick="openPaymentForm()">ثبت پرداخت</button>
 
       </div>
 
@@ -108,7 +96,6 @@
         <button type="button" class="cancel-button" onclick="closeIncomeForm()">انصراف</button>
 
       </form>
-
     </section>
 
     <!-- فرم هزینه -->
@@ -148,7 +135,6 @@
         <button type="button" class="cancel-button" onclick="closeExpenseForm()">انصراف</button>
 
       </form>
-
     </section>
 
     <!-- فرم دریافت -->
@@ -180,7 +166,6 @@
         <button type="button" class="cancel-button" onclick="closeReceiptForm()">انصراف</button>
 
       </form>
-
     </section>
 
     <!-- فرم پرداخت -->
@@ -212,7 +197,6 @@
         <button type="button" class="cancel-button" onclick="closePaymentForm()">انصراف</button>
 
       </form>
-
     </section>
 
     <!-- آخرین تراکنش‌ها -->
