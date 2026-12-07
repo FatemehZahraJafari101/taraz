@@ -156,6 +156,73 @@ h2 {
   font-weight: bold;
 }
 
+.income-form {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 3px 12px #34443A0D;
+}
+
+.income-form label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.income-form input,
+.income-form select,
+.income-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E6E1D6;
+  border-radius: 10px;
+  background: #FAF9F6;
+  color: #34443A;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.income-form input:focus,
+.income-form select:focus,
+.income-form textarea:focus {
+  border-color: #71856b;
+}
+
+.income-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.save-button,
+.cancel-button {
+  padding: 14px;
+  border: none;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.save-button {
+  background: #71856b;
+  color: white;
+}
+
+.cancel-button {
+  background: #F5F1E8;
+  color: #34443A;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
 @media (min-width: 600px) {
   .cards {
     grid-template-columns: repeat(4, 1fr);
