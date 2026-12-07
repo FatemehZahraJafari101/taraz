@@ -33,7 +33,6 @@ function todayDate() {
 // باز کردن فرم درآمد
 function openIncomeForm() {
   hideAllForms();
-
   document.getElementById("incomeFormSection").hidden = false;
   document.getElementById("incomeDate").value = todayDate();
 
@@ -41,7 +40,6 @@ function openIncomeForm() {
     .scrollIntoView({ behavior: "smooth" });
 }
 
-// بستن فرم درآمد
 function closeIncomeForm() {
   document.getElementById("incomeFormSection").hidden = true;
   document.getElementById("incomeForm").reset();
@@ -50,7 +48,6 @@ function closeIncomeForm() {
 // باز کردن فرم هزینه
 function openExpenseForm() {
   hideAllForms();
-
   document.getElementById("expenseFormSection").hidden = false;
   document.getElementById("expenseDate").value = todayDate();
 
@@ -58,7 +55,6 @@ function openExpenseForm() {
     .scrollIntoView({ behavior: "smooth" });
 }
 
-// بستن فرم هزینه
 function closeExpenseForm() {
   document.getElementById("expenseFormSection").hidden = true;
   document.getElementById("expenseForm").reset();
@@ -67,7 +63,6 @@ function closeExpenseForm() {
 // باز کردن فرم دریافت
 function openReceiptForm() {
   hideAllForms();
-
   document.getElementById("receiptFormSection").hidden = false;
   document.getElementById("receiptDate").value = todayDate();
 
@@ -75,10 +70,24 @@ function openReceiptForm() {
     .scrollIntoView({ behavior: "smooth" });
 }
 
-// بستن فرم دریافت
 function closeReceiptForm() {
   document.getElementById("receiptFormSection").hidden = true;
   document.getElementById("receiptForm").reset();
+}
+
+// باز کردن فرم پرداخت
+function openPaymentForm() {
+  hideAllForms();
+  document.getElementById("paymentFormSection").hidden = false;
+  document.getElementById("paymentDate").value = todayDate();
+
+  document.getElementById("paymentFormSection")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function closePaymentForm() {
+  document.getElementById("paymentFormSection").hidden = true;
+  document.getElementById("paymentForm").reset();
 }
 
 // بستن همه فرم‌ها
@@ -86,6 +95,7 @@ function hideAllForms() {
   document.getElementById("incomeFormSection").hidden = true;
   document.getElementById("expenseFormSection").hidden = true;
   document.getElementById("receiptFormSection").hidden = true;
+  document.getElementById("paymentFormSection").hidden = true;
 }
 
 function showMessage(action) {
@@ -206,6 +216,44 @@ document.getElementById("receiptForm").addEventListener(
   }
 );
 
+// ثبت پرداخت
+document.getElementById("paymentForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const payee = document.getElementById("paymentPayee").value.trim();
+    const amount = Number(
+      document.getElementById("paymentAmount").value
+    );
+    const date = document.getElementById("paymentDate").value;
+    const method = document.getElementById("paymentMethod").value;
+    const description =
+      document.getElementById("paymentDescription").value.trim();
+
+    if (!payee || !date || !Number.isSafeInteger(amount) || amount <= 0) {
+      alert("لطفاً اطلاعات معتبر وارد کنید.");
+      return;
+    }
+
+    transactions.push({
+      id: Date.now(),
+      kind: "payment",
+      title: "پرداخت به " + payee,
+      amount,
+      date,
+      method,
+      description
+    });
+
+    saveTransactions();
+    updateDashboard();
+    closePaymentForm();
+
+    alert("پرداخت با موفقیت ثبت شد.");
+  }
+);
+
 // محاسبه داشبورد
 function updateDashboard() {
   const now = new Date();
@@ -228,18 +276,26 @@ function updateDashboard() {
     .reduce((sum, item) => sum + item.amount, 0);
 
   const cashIncome = transactions
-    .filter(item => item.kind === "income" && item.payment === "cash")
+    .filter(item =>
+      item.kind === "income" && item.payment === "cash"
+    )
     .reduce((sum, item) => sum + item.amount, 0);
 
   const cashExpenses = transactions
-    .filter(item => item.kind === "expense" && item.payment === "cash")
+    .filter(item =>
+      item.kind === "expense" && item.payment === "cash"
+    )
     .reduce((sum, item) => sum + item.amount, 0);
 
   const receipts = transactions
     .filter(item => item.kind === "receipt")
     .reduce((sum, item) => sum + item.amount, 0);
 
-  const balance = cashIncome - cashExpenses + receipts;
+  const payments = transactions
+    .filter(item => item.kind === "payment")
+    .reduce((sum, item) => sum + item.amount, 0);
+
+  const balance = cashIncome - cashExpenses + receipts - payments;
   const profit = income - expenses;
 
   document.getElementById("income").textContent = money(income);
@@ -284,6 +340,9 @@ function renderTransactions() {
       amountPrefix = "−";
     } else if (item.kind === "receipt") {
       kindLabel = "دریافت";
+    } else if (item.kind === "payment") {
+      kindLabel = "پرداخت";
+      amountPrefix = "−";
     }
 
     detail.textContent =
@@ -294,7 +353,9 @@ function renderTransactions() {
 
     const amount = document.createElement("strong");
     amount.className =
-      item.kind === "expense" ? "expense-amount" : "income-amount";
+      item.kind === "expense" || item.kind === "payment"
+        ? "expense-amount"
+        : "income-amount";
 
     amount.textContent = amountPrefix + money(item.amount);
 
