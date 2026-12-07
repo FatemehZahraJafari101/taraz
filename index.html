@@ -54,7 +54,7 @@
           ثبت درآمد
         </button>
 
-        <button onclick="showMessage('ثبت هزینه')">
+        <button onclick="openExpenseForm()">
           <span>－</span>
           ثبت هزینه
         </button>
@@ -71,6 +71,7 @@
       </div>
     </section>
 
+    <!-- فرم ثبت درآمد -->
     <section id="incomeFormSection" class="transactions" hidden>
       <h2>ثبت درآمد جدید</h2>
 
@@ -109,12 +110,58 @@
       </form>
     </section>
 
+    <!-- فرم ثبت هزینه -->
+    <section id="expenseFormSection" class="transactions" hidden>
+      <h2>ثبت هزینه جدید</h2>
+
+      <form id="expenseForm" class="income-form">
+
+        <label for="expenseTitle">عنوان هزینه</label>
+        <input id="expenseTitle" type="text"
+          placeholder="مثلاً اجاره یا خرید مواد اولیه" required>
+
+        <label for="expenseAmount">مبلغ (تومان)</label>
+        <input id="expenseAmount" type="number"
+          min="1" placeholder="مبلغ را وارد کنید" required>
+
+        <label for="expenseDate">تاریخ</label>
+        <input id="expenseDate" type="date" required>
+
+        <label for="expenseType">نوع هزینه</label>
+        <select id="expenseType">
+          <option value="اجاره">اجاره</option>
+          <option value="حقوق">حقوق و دستمزد</option>
+          <option value="خرید مواد اولیه">خرید مواد اولیه</option>
+          <option value="قبوض">قبوض</option>
+          <option value="حمل‌ونقل">حمل‌ونقل</option>
+          <option value="سایر هزینه‌ها">سایر هزینه‌ها</option>
+        </select>
+
+        <label for="expensePayment">وضعیت پرداخت</label>
+        <select id="expensePayment">
+          <option value="cash">پرداخت نقدی</option>
+          <option value="credit">نسیه (پرداخت نشده)</option>
+        </select>
+
+        <label for="expenseDescription">توضیحات (اختیاری)</label>
+        <textarea id="expenseDescription"
+          placeholder="توضیحات بیشتر"></textarea>
+
+        <button type="submit" class="save-button">ثبت هزینه</button>
+        <button type="button" class="cancel-button"
+          onclick="closeExpenseForm()">انصراف</button>
+
+      </form>
+    </section>
+
+    <!-- آخرین تراکنش‌ها -->
     <section class="transactions">
       <h2>آخرین تراکنش‌ها</h2>
       <div id="transactionList" class="empty">
         هنوز تراکنشی ثبت نشده است.
       </div>
     </section>
+
   </main>
 
   <nav class="bottom-nav">
