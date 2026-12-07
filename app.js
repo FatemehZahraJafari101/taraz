@@ -32,7 +32,7 @@ function todayDate() {
 
 // باز کردن فرم درآمد
 function openIncomeForm() {
-  document.getElementById("expenseFormSection").hidden = true;
+  hideAllForms();
 
   document.getElementById("incomeFormSection").hidden = false;
   document.getElementById("incomeDate").value = todayDate();
@@ -49,7 +49,7 @@ function closeIncomeForm() {
 
 // باز کردن فرم هزینه
 function openExpenseForm() {
-  document.getElementById("incomeFormSection").hidden = true;
+  hideAllForms();
 
   document.getElementById("expenseFormSection").hidden = false;
   document.getElementById("expenseDate").value = todayDate();
@@ -62,6 +62,30 @@ function openExpenseForm() {
 function closeExpenseForm() {
   document.getElementById("expenseFormSection").hidden = true;
   document.getElementById("expenseForm").reset();
+}
+
+// باز کردن فرم دریافت
+function openReceiptForm() {
+  hideAllForms();
+
+  document.getElementById("receiptFormSection").hidden = false;
+  document.getElementById("receiptDate").value = todayDate();
+
+  document.getElementById("receiptFormSection")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+// بستن فرم دریافت
+function closeReceiptForm() {
+  document.getElementById("receiptFormSection").hidden = true;
+  document.getElementById("receiptForm").reset();
+}
+
+// بستن همه فرم‌ها
+function hideAllForms() {
+  document.getElementById("incomeFormSection").hidden = true;
+  document.getElementById("expenseFormSection").hidden = true;
+  document.getElementById("receiptFormSection").hidden = true;
 }
 
 function showMessage(action) {
@@ -144,6 +168,44 @@ document.getElementById("expenseForm").addEventListener(
   }
 );
 
+// ثبت دریافت
+document.getElementById("receiptForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const payer = document.getElementById("receiptPayer").value.trim();
+    const amount = Number(
+      document.getElementById("receiptAmount").value
+    );
+    const date = document.getElementById("receiptDate").value;
+    const method = document.getElementById("receiptMethod").value;
+    const description =
+      document.getElementById("receiptDescription").value.trim();
+
+    if (!payer || !date || !Number.isSafeInteger(amount) || amount <= 0) {
+      alert("لطفاً اطلاعات معتبر وارد کنید.");
+      return;
+    }
+
+    transactions.push({
+      id: Date.now(),
+      kind: "receipt",
+      title: "دریافت از " + payer,
+      amount,
+      date,
+      method,
+      description
+    });
+
+    saveTransactions();
+    updateDashboard();
+    closeReceiptForm();
+
+    alert("دریافت وجه با موفقیت ثبت شد.");
+  }
+);
+
 // محاسبه داشبورد
 function updateDashboard() {
   const now = new Date();
@@ -173,7 +235,11 @@ function updateDashboard() {
     .filter(item => item.kind === "expense" && item.payment === "cash")
     .reduce((sum, item) => sum + item.amount, 0);
 
-  const balance = cashIncome - cashExpenses;
+  const receipts = transactions
+    .filter(item => item.kind === "receipt")
+    .reduce((sum, item) => sum + item.amount, 0);
+
+  const balance = cashIncome - cashExpenses + receipts;
   const profit = income - expenses;
 
   document.getElementById("income").textContent = money(income);
@@ -207,18 +273,30 @@ function renderTransactions() {
     title.textContent = item.title;
 
     const detail = document.createElement("small");
+
+    let kindLabel = "";
+    let amountPrefix = "+";
+
+    if (item.kind === "income") {
+      kindLabel = "درآمد";
+    } else if (item.kind === "expense") {
+      kindLabel = "هزینه";
+      amountPrefix = "−";
+    } else if (item.kind === "receipt") {
+      kindLabel = "دریافت";
+    }
+
     detail.textContent =
-      (item.kind === "income" ? "درآمد" : "هزینه") +
-      " • " + item.type + " • " + item.date;
+      kindLabel + " • " + (item.type || item.method || "") +
+      " • " + item.date;
 
     info.append(title, detail);
 
     const amount = document.createElement("strong");
     amount.className =
-      item.kind === "income" ? "income-amount" : "expense-amount";
+      item.kind === "expense" ? "expense-amount" : "income-amount";
 
-    amount.textContent =
-      (item.kind === "income" ? "+" : "−") + money(item.amount);
+    amount.textContent = amountPrefix + money(item.amount);
 
     row.append(info, amount);
     list.appendChild(row);
