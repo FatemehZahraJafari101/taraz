@@ -45,6 +45,7 @@
       </div>
     </section>
 
+    <!-- عملیات مالی -->
     <section class="operations">
       <h2>عملیات مالی</h2>
 
@@ -59,7 +60,7 @@
           ثبت هزینه
         </button>
 
-        <button onclick="showMessage('ثبت دریافت')">
+        <button onclick="openReceiptForm()">
           <span>↓</span>
           ثبت دریافت
         </button>
@@ -76,6 +77,7 @@
       <h2>ثبت درآمد جدید</h2>
 
       <form id="incomeForm" class="income-form">
+
         <label for="incomeTitle">عنوان درآمد</label>
         <input id="incomeTitle" type="text"
           placeholder="مثلاً فروش کالا یا ارائه خدمات" required>
@@ -105,6 +107,7 @@
           placeholder="توضیحات بیشتر"></textarea>
 
         <button type="submit" class="save-button">ثبت درآمد</button>
+
         <button type="button" class="cancel-button"
           onclick="closeIncomeForm()">انصراف</button>
       </form>
@@ -148,8 +151,43 @@
           placeholder="توضیحات بیشتر"></textarea>
 
         <button type="submit" class="save-button">ثبت هزینه</button>
+
         <button type="button" class="cancel-button"
           onclick="closeExpenseForm()">انصراف</button>
+      </form>
+    </section>
+
+    <!-- فرم ثبت دریافت -->
+    <section id="receiptFormSection" class="transactions" hidden>
+      <h2>ثبت دریافت وجه</h2>
+
+      <form id="receiptForm" class="income-form">
+
+        <label for="receiptPayer">نام پرداخت‌کننده</label>
+        <input id="receiptPayer" type="text"
+          placeholder="نام مشتری یا بدهکار" required>
+
+        <label for="receiptAmount">مبلغ دریافتی (تومان)</label>
+        <input id="receiptAmount" type="number"
+          min="1" placeholder="مبلغ را وارد کنید" required>
+
+        <label for="receiptDate">تاریخ دریافت</label>
+        <input id="receiptDate" type="date" required>
+
+        <label for="receiptMethod">محل دریافت وجه</label>
+        <select id="receiptMethod">
+          <option value="cash">صندوق نقدی</option>
+          <option value="bank">حساب بانکی</option>
+        </select>
+
+        <label for="receiptDescription">توضیحات (اختیاری)</label>
+        <textarea id="receiptDescription"
+          placeholder="مثلاً تسویه بخشی از بدهی مشتری"></textarea>
+
+        <button type="submit" class="save-button">ثبت دریافت</button>
+
+        <button type="button" class="cancel-button"
+          onclick="closeReceiptForm()">انصراف</button>
 
       </form>
     </section>
@@ -157,6 +195,7 @@
     <!-- آخرین تراکنش‌ها -->
     <section class="transactions">
       <h2>آخرین تراکنش‌ها</h2>
+
       <div id="transactionList" class="empty">
         هنوز تراکنشی ثبت نشده است.
       </div>
