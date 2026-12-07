@@ -1,0 +1,167 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #F5F1E8;
+  color: #34443A;
+  padding-bottom: 90px;
+}
+
+.header {
+  background: #71856b;
+  color: white;
+  padding: 25px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 24px 24px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.profile {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #F5F1E8;
+  color: #71856b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+main {
+  padding: 22px 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  padding: 18px 14px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #34443A0D;
+  min-height: 100px;
+}
+
+.card span {
+  display: block;
+  font-size: 11px;
+  color: #788078;
+  margin-bottom: 14px;
+}
+
+.card strong {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.card.balance {
+  background: #71856b;
+  color: white;
+}
+
+.card.balance span {
+  color: #ffffffcf;
+}
+
+.operations,
+.transactions {
+  margin-top: 30px;
+}
+
+.operation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.operation-grid button {
+  background: white;
+  border: 1px solid #E6E1D6;
+  border-radius: 15px;
+  padding: 18px 10px;
+  color: #34443A;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.operation-grid button span {
+  display: block;
+  font-size: 25px;
+  color: #71856b;
+  margin-bottom: 8px;
+}
+
+.operation-grid button:active {
+  background: #e8eee5;
+}
+
+.empty {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  color: #929991;
+  font-size: 13px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 17px 5px;
+  box-shadow: 0 -3px 15px #34443A10;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #929991;
+  font-size: 12px;
+}
+
+.bottom-nav a.active {
+  color: #71856b;
+  font-weight: bold;
+}
+
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .operation-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
