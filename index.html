@@ -25,22 +25,22 @@
       <div class="cards">
         <article class="card balance">
           <span>موجودی صندوق و بانک</span>
-          <strong>۰ تومان</strong>
+          <strong id="balance">۰ تومان</strong>
         </article>
 
         <article class="card">
           <span>درآمد این ماه</span>
-          <strong>۰ تومان</strong>
+          <strong id="income">۰ تومان</strong>
         </article>
 
         <article class="card">
           <span>هزینه این ماه</span>
-          <strong>۰ تومان</strong>
+          <strong id="expenses">۰ تومان</strong>
         </article>
 
         <article class="card">
           <span>سود و زیان</span>
-          <strong>۰ تومان</strong>
+          <strong id="profit">۰ تومان</strong>
         </article>
       </div>
     </section>
@@ -49,7 +49,7 @@
       <h2>عملیات مالی</h2>
 
       <div class="operation-grid">
-        <button onclick="showMessage('ثبت درآمد')">
+        <button onclick="openIncomeForm()">
           <span>＋</span>
           ثبت درآمد
         </button>
@@ -71,9 +71,47 @@
       </div>
     </section>
 
+    <section id="incomeFormSection" class="transactions" hidden>
+      <h2>ثبت درآمد جدید</h2>
+
+      <form id="incomeForm" class="income-form">
+        <label for="incomeTitle">عنوان درآمد</label>
+        <input id="incomeTitle" type="text"
+          placeholder="مثلاً فروش کالا یا ارائه خدمات" required>
+
+        <label for="incomeAmount">مبلغ (تومان)</label>
+        <input id="incomeAmount" type="number"
+          min="1" placeholder="مبلغ را وارد کنید" required>
+
+        <label for="incomeDate">تاریخ</label>
+        <input id="incomeDate" type="date" required>
+
+        <label for="incomeType">نوع درآمد</label>
+        <select id="incomeType">
+          <option value="فروش کالا">فروش کالا</option>
+          <option value="ارائه خدمات">ارائه خدمات</option>
+          <option value="سایر درآمدها">سایر درآمدها</option>
+        </select>
+
+        <label for="incomePayment">وضعیت دریافت وجه</label>
+        <select id="incomePayment">
+          <option value="cash">دریافت نقدی</option>
+          <option value="credit">نسیه (دریافت نشده)</option>
+        </select>
+
+        <label for="incomeDescription">توضیحات (اختیاری)</label>
+        <textarea id="incomeDescription"
+          placeholder="توضیحات بیشتر"></textarea>
+
+        <button type="submit" class="save-button">ثبت درآمد</button>
+        <button type="button" class="cancel-button"
+          onclick="closeIncomeForm()">انصراف</button>
+      </form>
+    </section>
+
     <section class="transactions">
       <h2>آخرین تراکنش‌ها</h2>
-      <div class="empty">
+      <div id="transactionList" class="empty">
         هنوز تراکنشی ثبت نشده است.
       </div>
     </section>
