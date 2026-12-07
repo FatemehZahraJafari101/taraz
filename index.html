@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +12,20 @@
 
 <body>
 
-  <header>
-    <h1>تراز</h1>
-    <span>مدیریت مالی کسب‌وکار</span>
+  <!-- سربرگ -->
+  <header class="header">
+    <div>
+      <h1>تراز</h1>
+      <p>مدیریت مالی کسب‌وکار</p>
+    </div>
   </header>
 
   <main>
 
-    <section class="dashboard">
-      <div class="card">
+    <!-- داشبورد -->
+    <section class="dashboard cards">
+
+      <div class="card balance">
         <h3>موجودی صندوق و بانک</h3>
         <p id="balance">۰ تومان</p>
       </div>
@@ -38,17 +44,37 @@
         <h3>سود و زیان این ماه</h3>
         <p id="profit">۰ تومان</p>
       </div>
+
     </section>
 
-    <section class="actions">
-      <button onclick="openIncomeForm()">ثبت درآمد</button>
-      <button onclick="openExpenseForm()">ثبت هزینه</button>
-      <button onclick="openReceiptForm()">ثبت دریافت</button>
-      <button onclick="openPaymentForm()">ثبت پرداخت</button>
+    <!-- عملیات -->
+    <section class="operations actions">
+
+      <div class="operation-grid">
+
+        <button onclick="openIncomeForm()">
+          ثبت درآمد
+        </button>
+
+        <button onclick="openExpenseForm()">
+          ثبت هزینه
+        </button>
+
+        <button onclick="openReceiptForm()">
+          ثبت دریافت
+        </button>
+
+        <button onclick="openPaymentForm()">
+          ثبت پرداخت
+        </button>
+
+      </div>
+
     </section>
 
     <!-- فرم درآمد -->
     <section id="incomeFormSection" hidden>
+
       <h2>ثبت درآمد جدید</h2>
 
       <form id="incomeForm" class="income-form">
@@ -82,10 +108,12 @@
         <button type="button" class="cancel-button" onclick="closeIncomeForm()">انصراف</button>
 
       </form>
+
     </section>
 
     <!-- فرم هزینه -->
     <section id="expenseFormSection" hidden>
+
       <h2>ثبت هزینه جدید</h2>
 
       <form id="expenseForm" class="income-form">
@@ -120,10 +148,12 @@
         <button type="button" class="cancel-button" onclick="closeExpenseForm()">انصراف</button>
 
       </form>
+
     </section>
 
     <!-- فرم دریافت -->
     <section id="receiptFormSection" hidden>
+
       <h2>ثبت دریافت وجه</h2>
 
       <form id="receiptForm" class="income-form">
@@ -150,10 +180,12 @@
         <button type="button" class="cancel-button" onclick="closeReceiptForm()">انصراف</button>
 
       </form>
+
     </section>
 
     <!-- فرم پرداخت -->
     <section id="paymentFormSection" hidden>
+
       <h2>ثبت پرداخت وجه</h2>
 
       <form id="paymentForm" class="income-form">
@@ -180,14 +212,18 @@
         <button type="button" class="cancel-button" onclick="closePaymentForm()">انصراف</button>
 
       </form>
+
     </section>
 
     <!-- آخرین تراکنش‌ها -->
     <section class="transactions">
+
       <h2>آخرین تراکنش‌ها</h2>
+
       <div id="transactionList" class="empty">
         هنوز تراکنشی ثبت نشده است.
       </div>
+
     </section>
 
   </main>
