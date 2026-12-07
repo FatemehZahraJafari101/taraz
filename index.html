@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#71856b">
+  <title>تراز | مدیریت مالی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1>تراز</h1>
+      <p>مدیریت مالی کسب‌وکار</p>
+    </div>
+    <div class="profile">ت</div>
+  </header>
+
+  <main>
+    <section class="summary">
+      <h2>خلاصه وضعیت مالی</h2>
+
+      <div class="cards">
+        <article class="card balance">
+          <span>موجودی صندوق و بانک</span>
+          <strong>۰ تومان</strong>
+        </article>
+
+        <article class="card">
+          <span>درآمد این ماه</span>
+          <strong>۰ تومان</strong>
+        </article>
+
+        <article class="card">
+          <span>هزینه این ماه</span>
+          <strong>۰ تومان</strong>
+        </article>
+
+        <article class="card">
+          <span>سود و زیان</span>
+          <strong>۰ تومان</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="operations">
+      <h2>عملیات مالی</h2>
+
+      <div class="operation-grid">
+        <button onclick="showMessage('ثبت درآمد')">
+          <span>＋</span>
+          ثبت درآمد
+        </button>
+
+        <button onclick="showMessage('ثبت هزینه')">
+          <span>－</span>
+          ثبت هزینه
+        </button>
+
+        <button onclick="showMessage('ثبت دریافت')">
+          <span>↓</span>
+          ثبت دریافت
+        </button>
+
+        <button onclick="showMessage('ثبت پرداخت')">
+          <span>↑</span>
+          ثبت پرداخت
+        </button>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h2>آخرین تراکنش‌ها</h2>
+      <div class="empty">
+        هنوز تراکنشی ثبت نشده است.
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="active" href="#">خانه</a>
+    <a href="#">حساب‌ها</a>
+    <a href="#">تراکنش‌ها</a>
+    <a href="#">گزارش‌ها</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
